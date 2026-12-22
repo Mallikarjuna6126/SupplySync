@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: supplysync-ai-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////var/data/supplysync.db
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DEFAULT_MAX_ROUNDS
+        value: "8"
+      - key: DEBUG
+        value: "false"
+    # Note: Attach a persistent disk mounted at /var/data on paid plans
+    # so SQLite data survives restarts and redeploys.
